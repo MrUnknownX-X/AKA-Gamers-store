@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.AdminDashboardController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Label text="Admin Dashboard" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Logout" onAction="#handleLogout" styleClass="ghost-button"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="10" prefWidth="220" styleClass="panel">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Button text="Overview" maxWidth="Infinity" onAction="#handleOverview" styleClass="secondary-button"/>
+            <Button text="Manage Games" maxWidth="Infinity" onAction="#handleManageGames" styleClass="secondary-button"/>
+            <Button text="Manage Orders" maxWidth="Infinity" onAction="#handleManageOrders" styleClass="secondary-button"/>
+            <Button text="View Reports" maxWidth="Infinity" onAction="#handleViewReports" styleClass="secondary-button"/>
+            <Button text="User Management" maxWidth="Infinity" onAction="#handleUserManagement" styleClass="secondary-button"/>
+            <Button text="Settings" maxWidth="Infinity" onAction="#handleSettings" styleClass="secondary-button"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="20">
+            <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+            <Label text="System Overview" styleClass="header-label"/>
+            <HBox spacing="20">
+                <VBox alignment="CENTER" spacing="5" styleClass="metric-card">
+                    <Label text="Total Revenue"/>
+                    <Label fx:id="revenueLabel" text="\$0.00" styleClass="metric-value"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5" styleClass="metric-card">
+                    <Label text="Total Orders"/>
+                    <Label fx:id="ordersLabel" text="0" styleClass="metric-value"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="5" styleClass="metric-card">
+                    <Label text="Low Stock Alerts"/>
+                    <Label fx:id="lowStockLabel" text="0" styleClass="metric-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.AdminReportsController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Label text="System Reports" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Back to Dashboard" onAction="#handleBack" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="20">
+            <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Report View:"/>
+                <ComboBox fx:id="periodComboBox" prefWidth="140"/>
+                <Label text="Reference Date:"/>
+                <DatePicker fx:id="referenceDatePicker"/>
+                <Button text="Apply" onAction="#handleApplyFilter" styleClass="secondary-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Generate PDF Report" onAction="#handleGeneratePDF" styleClass="primary-button"/>
+            </HBox>
+
+            <TableView fx:id="salesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="periodCol" text="Period" prefWidth="200"/>
+                    <TableColumn fx:id="revenueCol" text="Revenue" prefWidth="180"/>
+                    <TableColumn fx:id="ordersCol" text="Orders" prefWidth="120"/>
+                </columns>
+                <placeholder>
+                    <Label text="No completed sales found for the selected period."/>
+                </placeholder>
+            </TableView>
+
+            <VBox spacing="10" styleClass="panel">
+                <Label text="Summary" style="-fx-font-weight: bold;"/>
+                <GridPane vgap="10" hgap="10">
+                    <Label text="Total Revenue:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="revenueLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Total Sales:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="salesCountLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Low Stock Items:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="lowStockLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

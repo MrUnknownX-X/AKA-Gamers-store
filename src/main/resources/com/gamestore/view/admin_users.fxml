@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.AdminUsersController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Label text="User Management" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Back to Dashboard" onAction="#handleBack" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search users by name or email..." prefWidth="300" onKeyReleased="#handleSearch"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Export Users to PDF" onAction="#handleExportPDF" styleClass="secondary-button"/>
+            </HBox>
+            <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="nameCol" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="emailCol" text="Email" prefWidth="200"/>
+                    <TableColumn fx:id="roleCol" text="Role" prefWidth="100"/>
+                    <TableColumn fx:id="createdCol" text="Joined Date" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="deleteUserButton" text="Delete Selected User" onAction="#handleDeleteSelectedUser" style="-fx-background-color: #ff4d4d; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.OrderHistoryController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Label text="Your Order History" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Back to Catalog" onAction="#handleBack"/>
+        </HBox>
+    </top>
+    <center>
+        <ListView fx:id="ordersListView">
+            <placeholder>
+                <Label text="No orders yet. Your purchases will appear here."/>
+            </placeholder>
+        </ListView>
+    </center>
+</BorderPane>

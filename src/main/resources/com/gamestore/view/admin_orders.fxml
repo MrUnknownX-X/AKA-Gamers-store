@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.AdminOrdersController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <Label text="Order Management" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Back to Dashboard" onAction="#handleBack" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets bottom="10" left="10" right="10" top="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search orders by ID..." prefWidth="300" onKeyReleased="#handleSearch"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Update Status:"/>
+                <ComboBox fx:id="statusComboBox" prefWidth="150"/>
+                <Button text="Update Status" onAction="#handleUpdateStatus" styleClass="primary-button"/>
+                <Button text="Export to PDF" onAction="#handleExportPDF" styleClass="secondary-button"/>
+            </HBox>
+            <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" text="Order ID" prefWidth="100"/>
+                    <TableColumn fx:id="customerCol" text="Customer ID" prefWidth="100"/>
+                    <TableColumn fx:id="amountCol" text="Total Amount" prefWidth="150"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="150"/>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

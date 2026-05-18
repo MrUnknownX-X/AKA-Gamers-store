@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.ProfileController">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-bar">
+            <padding><Insets bottom="10" left="20" right="20" top="10"/></padding>
+            <Label text="User Profile" styleClass="header"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Back to Catalog" onAction="#handleBack" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.4">
+            <!-- Left Side: Profile & Password -->
+            <VBox spacing="20" styleClass="panel">
+                <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+                
+                <Label text="Account Information" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="15">
+                    <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    
+                    <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="emailField" editable="false" style="-fx-background-color: #333;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    
+                    <Label text="Joined:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="joinedLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+                <Button text="Update Profile" onAction="#handleUpdateProfile" styleClass="primary-button"/>
+                
+                <Separator/>
+                
+                <Label text="Change Password" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <VBox spacing="10">
+                    <PasswordField fx:id="oldPasswordField" promptText="Current Password"/>
+                    <PasswordField fx:id="newPasswordField" promptText="New Password"/>
+                    <PasswordField fx:id="confirmPasswordField" promptText="Confirm New Password"/>
+                    <Button text="Change Password" onAction="#handleChangePassword" styleClass="secondary-button"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Right Side: Order History -->
+            <VBox spacing="10">
+                <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+                <Label text="Order History" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <ListView fx:id="ordersListView" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="No orders yet. Your purchases will appear here."/>
+                    </placeholder>
+                </ListView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

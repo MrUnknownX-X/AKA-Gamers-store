@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.GameDetailsController">
+    <VBox spacing="30" alignment="TOP_CENTER">
+        <padding><Insets bottom="30" left="50" right="50" top="30"/></padding>
+        
+        <HBox spacing="30" alignment="TOP_CENTER">
+            <!-- Left: Image & Trailer -->
+            <VBox spacing="15" alignment="TOP_CENTER">
+                <StackPane prefWidth="400" prefHeight="225" style="-fx-background-color: #2b2b2b; -fx-background-radius: 8;">
+                    <ImageView fx:id="gameImageView" fitWidth="400" fitHeight="225" preserveRatio="false"/>
+                </StackPane>
+                <Button fx:id="trailerButton" text="Watch Trailer" onAction="#handleWatchTrailer" styleClass="secondary-button" visible="false" managed="false"/>
+            </VBox>
+            
+            <!-- Right: Details & Actions -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS" maxWidth="500">
+                <Label fx:id="titleLabel" styleClass="header"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="ratingLabel" style="-fx-text-fill: #ffcc00; -fx-font-weight: bold;"/>
+                    <Label text="•"/>
+                    <Label fx:id="genreLabel" style="-fx-text-fill: #aaa;"/>
+                </HBox>
+                
+                <Label fx:id="priceLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #4caf50;"/>
+                <Label fx:id="stockLabel" style="-fx-text-fill: #aaa;"/>
+                
+                <Label text="Description:" style="-fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>
+                <Label fx:id="descriptionLabel" wrapText="true"/>
+                
+                <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 20 0 0 0;">
+                    <Button text="Add to Cart" onAction="#handleAddToCart" styleClass="primary-button" prefWidth="150"/>
+                    <Button text="Back to Catalog" onAction="#handleBack" styleClass="secondary-button"/>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Reviews Section -->
+        <VBox spacing="20" maxWidth="900" alignment="TOP_LEFT">
+            <Label text="Reviews" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            
+            <!-- Add/Edit Review Form -->
+            <VBox fx:id="reviewFormContainer" spacing="10" style="-fx-background-color: #2a2a35; -fx-padding: 15; -fx-background-radius: 8;">
+                <Label fx:id="formTitleLabel" text="Write a Review" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Rating:"/>
+                    <ComboBox fx:id="ratingComboBox" prefWidth="80"/>
+                </HBox>
+                <TextArea fx:id="reviewCommentArea" promptText="What did you think about this game?" prefHeight="80" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button fx:id="submitReviewButton" text="Submit Review" onAction="#handleSubmitReview" styleClass="primary-button"/>
+                    <Button fx:id="cancelEditButton" text="Cancel" onAction="#handleCancelEditReview" styleClass="ghost-button" visible="false" managed="false"/>
+                </HBox>
+            </VBox>
+            
+            <!-- List of Reviews -->
+            <VBox fx:id="reviewsContainer" spacing="15"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

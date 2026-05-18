@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gamestore.controller.GameFormController">
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <Label fx:id="titleLabel" text="Add New Game" styleClass="header-label"/>
+
+    <GridPane vgap="10" hgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100"/>
+            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="titleField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Genre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="genreField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Price ($):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="priceField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Discount (%):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="discountField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Stock:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="stockField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Release Date:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <DatePicker fx:id="releaseDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Image URL/Path:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <HBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <TextField fx:id="imageUrlField" promptText="http://... or browse for local file" HBox.hgrow="ALWAYS"/>
+            <Button text="Browse..." onAction="#handleBrowseImage"/>
+        </HBox>
+
+        <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <TextArea fx:id="descArea" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+        <Label text="Published:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+        <CheckBox fx:id="publishedCheck" selected="true" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+    </GridPane>
+
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel" styleClass="secondary-button"/>
+        <Button text="Save Game" onAction="#handleSave" styleClass="primary-button"/>
+    </HBox>
+</VBox>
