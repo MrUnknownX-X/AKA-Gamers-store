@@ -1,4 +1,4 @@
-﻿# Java + Database
+﻿# AKA Gamers Store
 
 > A Java-based database management system featuring full CRUD operations, JavaFX GUI, and SQL integration
 
